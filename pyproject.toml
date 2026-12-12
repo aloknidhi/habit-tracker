@@ -1,0 +1,66 @@
+[project]
+name = "habit-tracker"
+version = "0.1.0"
+description = "Terminal habit tracker with streaks and stats"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Alok Nidhi", email = "aloknidhi406@gmail.com"}]
+keywords = ["cli", "habit", "tracker", "productivity"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "click>=8.1",
+    "rich>=13.0",
+    "plotext>=5.0",
+]
+
+[project.scripts]
+habit-tracker = "habit_tracker.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.3",
+    "mypy>=1.0",
+    "pre-commit>=3.0",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "T20"]
+ignore = ["S101", "T201"]
+fixable = ["ALL"]
+unfixable = ["T20"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--cov=habit_tracker --cov-report=term-missing --cov-fail-under=80"
+
+[tool.coverage.run]
+source = ["src/habit_tracker"]
+branch = true
